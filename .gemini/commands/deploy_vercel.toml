@@ -1,0 +1,11 @@
+description = "部署專案到 Vercel 並回傳 URL"
+prompt = """
+請協助我將此專案部署到 Vercel。
+
+請執行以下步驟：
+1. 執行 `npm run build` 進行專案建置。
+2. 執行 `vercel --prod` 進行生產環境部署。
+3. 部署成功後，從命令輸出中提取 Production URL 並提供給我。
+
+如果遇到任何錯誤，請協助分析並修復。
+"""

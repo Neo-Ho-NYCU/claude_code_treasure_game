@@ -1,0 +1,26 @@
+description = "將專案部署到 GitHub Pages (包含 GitHub 登入與 Repo 建立檢查)"
+prompt = """
+請協助我將此專案部署到 GitHub Pages。
+
+請執行以下步驟：
+
+### 1. 檢查並引導前置需求
+- 檢查系統是否已安裝 `git` 與 GitHub CLI (`gh`)。
+- 檢查是否已登入 GitHub (`gh auth status`)，若未登入請引導我登入。
+- 檢查專案是否已初始化 Git (`git status`)，若未初始化請協助執行 `git init` 並完成首次提交。
+- 檢查是否已設定遠端儲存庫 (Remote Repo)，若無，請協助使用 `gh repo create` 建立一個新的公開儲存庫並關聯。
+
+### 2. 設定 GitHub Pages 部署工具
+- 檢查專案中是否已安裝 `gh-pages`。
+- 若未安裝，請執行 `npm install gh-pages --save-dev`。
+- 檢查 `package.json` 中的 `scripts` 是否包含 `"predeploy": "npm run build"` 與 `"deploy": "gh-pages -d build"`（請根據專案實際建置目錄如 `dist` 或 `build` 調整）。
+- 確保 `package.json` 中設定了正確的 `homepage` 欄位。
+
+### 3. 執行部署
+- 執行 `npm run deploy`。
+
+### 4. 提供網址
+- 部署成功後，請提供 GitHub 儲存庫網址以及 GitHub Pages 的預覽網址。
+
+如果過程中遇到任何錯誤，請詳細說明原因並協助修復。
+"""
